@@ -1,0 +1,30 @@
+# src/main/resources/application.yml
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/filmdb
+    username: film_user
+    password: secret
+  jpa:
+    hibernate:
+      ddl-auto: update          # Flyway manages schema
+    show-sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+server:
+  port: 8080
+logging:
+  level:
+    root: INFO
+    com.example.film: DEBUG
+digikat:
+  timeout-ms: 3000                # can be overridden per‑profile
